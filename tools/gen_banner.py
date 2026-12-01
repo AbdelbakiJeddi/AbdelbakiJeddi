@@ -8,9 +8,10 @@ The second step converts text to paths so the banner looks identical on every OS
 (GitHub serves SVGs as images, so web fonts cannot load).
 """
 import math
+import re
 import os
 
-W, H = 1200, 300
+W, H = 880, 270
 INK = "#e8f1ff"
 MONO = "Liberation Mono"
 COND = "Liberation Sans Narrow"
@@ -37,15 +38,15 @@ def head():
   .d{{stroke:{INK};fill:none;stroke-width:.8}}
   .p{{stroke:{INK};fill:none;stroke-width:.7;stroke-dasharray:2 4;opacity:.55}}
   text{{fill:{INK};stroke:none;font-family:{MONO}}}
-  .lbl{{font-size:10px;letter-spacing:.06em}}
+  .lbl{{font-size:12px;letter-spacing:.04em}}
   .b{{font-weight:700}}
-  .sm{{font-size:8px;opacity:.75;letter-spacing:.14em}}
+  .sm{{font-size:10px;opacity:.8;letter-spacing:.12em}}
   .ttl{{font-family:{COND};font-weight:700}}
 </style>
 '''
 
 
-def frame(cols=10, rows=3):
+def frame(cols=8, rows=3):
     s = f'<rect width="{W}" height="{H}" fill="url(#bg)"/>'
     s += f'<rect width="{W}" height="{H}" fill="url(#gmin)"/><rect width="{W}" height="{H}" fill="url(#gmaj)"/>'
     s += f'<rect x="8" y="8" width="{W-16}" height="{H-16}" fill="none" stroke="{INK}" stroke-width="1" opacity=".8"/>'
@@ -80,13 +81,13 @@ def vdim(x, y1, y2, label, lx=None):
             f'<text x="{lx}" y="{cy}" class="lbl" text-anchor="middle" transform="rotate(-90 {lx} {cy})">{label}</text>')
 
 
-def balloon(n, bx, by, tx, ty):
+def balloon(n, bx, by, tx, ty, r=13):
     dx, dy = tx - bx, ty - by
     d = math.hypot(dx, dy)
-    sx, sy = bx + dx / d * 9, by + dy / d * 9
+    sx, sy = bx + dx / d * r, by + dy / d * r
     return (f'<line x1="{sx:.1f}" y1="{sy:.1f}" x2="{tx}" y2="{ty}" class="d"/><circle cx="{tx}" cy="{ty}" r="2" fill="{INK}"/>'
-            f'<circle cx="{bx}" cy="{by}" r="9" fill="#14438f" stroke="{INK}" stroke-width="1.1"/>'
-            f'<text x="{bx}" y="{by+3.5}" class="lbl b" text-anchor="middle">{n}</text>')
+            f'<circle cx="{bx}" cy="{by}" r="{r}" fill="#14438f" stroke="{INK}" stroke-width="1.4"/>'
+            f'<text x="{bx}" y="{by+5.5}" class="lbl b" font-size="16" text-anchor="middle">{n}</text>')
 
 
 def wheel(cx, cy, r, spokes=6):
@@ -126,51 +127,53 @@ def robot():
     s += '<line x1="712" y1="172" x2="712" y2="252" class="c"/>'
     # dimensions
     s += '<line x1="664" y1="212" x2="664" y2="264" class="t"/><line x1="848" y1="212" x2="848" y2="264" class="t"/>'
-    s += hdim(664, 848, 258, "L")
+    s += hdim(664, 848, 258, "L", ly=252).replace('class="lbl"', 'class="lbl" font-size="16"')
     s += '<line x1="628" y1="98" x2="740" y2="98" class="t"/>'
-    s += vdim(634, 98, g, "H", lx=628)
+    s += vdim(634, 98, g, "H", lx=626).replace('class="lbl"', 'class="lbl" font-size="16"')
     # balloons
     s += balloon(1, 812, 86, 774, 106)
     s += balloon(2, 878, 112, 856, 160)
-    s += balloon(3, 652, 160, 690, 176)
+    s += balloon(3, 654, 204, 692, 188)
     s += balloon(4, 868, 220, 828, 224)
-    s += '<text x="616" y="48" class="sm">SIDE VIEW · DIFF-DRIVE AMR · SCALE NTS</text>'
-    s += '<text x="616" y="60" class="sm">① LIDAR ② CAMERA ③ BATTERY ④ CASTER</text>'
-    return s
+    return f'<g transform="translate(-6 15) scale(.72)">{s}</g>'
 
 
 def title_block():
-    x, y, tw, rh = 912, 40, 266, 44
-    rows = [("DRAWN BY", "A. JEDDI"), ("SCHOOL", "ENSI · TUNISIA"), ("DISCIPLINE", "ROBOTICS / EMBEDDED"),
-            ("FOCUS", "SIM-TO-REAL"), ("REV", "2026-12")]
+    x, y, tw, rh, lc = 648, 40, 188, 47, 66
+    rows = [("DRAWN BY", "A. JEDDI"), ("SCHOOL", "ENSI · TN"), ("FIELD", "ROBOTICS"), ("REV", "2026-12")]
     s = f'<rect x="{x}" y="{y}" width="{tw}" height="{rh*len(rows)}" fill="#0a2a62" fill-opacity=".6" stroke="{INK}" stroke-width="1.8"/>'
-    s += f'<line x1="{x+88}" y1="{y}" x2="{x+88}" y2="{y+rh*len(rows)}" class="d"/>'
+    s += f'<line x1="{x+lc}" y1="{y}" x2="{x+lc}" y2="{y+rh*len(rows)}" class="d"/>'
     for i, (a, b) in enumerate(rows):
         yy = y + i * rh
         if i:
             s += f'<line x1="{x}" y1="{yy}" x2="{x+tw}" y2="{yy}" class="d"/>'
-        s += f'<text x="{x+8}" y="{yy+26}" class="sm">{a}</text><text x="{x+98}" y="{yy+27}" class="lbl b" font-size="11">{b}</text>'
+        s += f'<text x="{x+7}" y="{yy+28}" class="sm" font-size="9" letter-spacing=".08em">{a}</text><text x="{x+lc+9}" y="{yy+29}" class="lbl b" font-size="13">{b}</text>'
     return s
 
 
 def banner():
     s = head() + frame()
     # vertical strip
-    s += f'<rect x="22" y="22" width="92" height="{H-44}" fill="#fff" fill-opacity=".07"/><line x1="114" y1="22" x2="114" y2="{H-22}" stroke="{INK}" stroke-width="2"/>'
-    s += f'<g transform="translate(92 {H-36}) rotate(-90)"><text x="0" y="0" class="ttl" font-size="58" textLength="228" lengthAdjust="spacingAndGlyphs">BLUEPRINTS</text></g>'
+    s += f'<rect x="22" y="22" width="58" height="{H-44}" fill="#fff" fill-opacity=".07"/><line x1="80" y1="22" x2="80" y2="{H-22}" stroke="{INK}" stroke-width="2"/>'
+    s += f'<g transform="translate(66 {H-34}) rotate(-90)"><text x="0" y="0" class="ttl" font-size="42" textLength="194" lengthAdjust="spacingAndGlyphs">BLUEPRINTS</text></g>'
     # name block
-    s += '<line x1="146" y1="58" x2="146" y2="80" class="t"/><line x1="586" y1="58" x2="586" y2="80" class="t"/>'
-    s += hdim(146, 586, 66, "ROBOTICS &amp; EMBEDDED ENGINEER — ENSI ’27", ly=61)
-    s += '<text x="146" y="142" class="ttl" font-size="72" textLength="440" lengthAdjust="spacingAndGlyphs">ABDELBAKI JEDDI</text>'
-    s += '<line x1="146" y1="156" x2="586" y2="156" class="c"/>'
-    s += '<text x="146" y="184" class="lbl" font-size="12">I train robots in simulation, then run them for real.</text>'
-    s += '<text x="146" y="226" class="sm" font-size="9">ROS 2 · NAV2 · ISAAC LAB · MUJOCO · ESP32-S3 · C++ · PYTHON</text>'
-    s += '<text x="146" y="244" class="sm" font-size="9">TUNIS, TN · AUTONOMOUS NAVIGATION · REINFORCEMENT LEARNING</text>'
+    s += '<line x1="102" y1="46" x2="102" y2="68" class="t"/><line x1="428" y1="46" x2="428" y2="68" class="t"/>'
+    s += hdim(102, 428, 58, "ROBOTICS &amp; EMBEDDED ENGINEER · ENSI ’27", ly=52).replace('class="lbl"', 'class="lbl" font-size="11"')
+    s += '<text x="102" y="122" class="ttl" font-size="60" textLength="326" lengthAdjust="spacingAndGlyphs">ABDELBAKI JEDDI</text>'
+    s += '<line x1="102" y1="136" x2="428" y2="136" class="c"/>'
+    s += '<text x="102" y="162" class="lbl" font-size="15">I train robots in simulation,</text>'
+    s += '<text x="102" y="182" class="lbl" font-size="15">then run them for real.</text>'
+    s += '<text x="102" y="216" class="sm" font-size="11">ROS 2 · NAV2 · ISAAC LAB · MUJOCO</text>'
+    s += '<text x="102" y="234" class="sm" font-size="11">ESP32-S3 · C++ · PYTHON</text>'
     s += robot() + title_block()
     return s + '</svg>\n'
 
 
 if __name__ == "__main__":
+    svg = banner()
+    # presentation attributes lose to CSS classes, so inline them as style
+    svg = re.sub(r' font-size="([\d.]+)"', r' style="font-size:\1px"', svg)
+    svg = re.sub(r' style="font-size:([\d.]+)px" letter-spacing="([^"]+)"', r' style="font-size:\1px;letter-spacing:\2"', svg)
     with open(OUT, "w") as f:
-        f.write(banner())
+        f.write(svg)
     print("wrote", os.path.normpath(OUT))
