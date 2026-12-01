@@ -1,54 +1,64 @@
-# Hi, I'm Abdelbaki Jeddi 👋
+# Abdelbaki Jeddi
 
-**Computer Science & Robotics Engineering Student** at ENSI (National School of Computer Science, Tunisia) — Graduating July 2027.  
-Focused on autonomous mobile robotics, embedded real-time systems, and low-level software engineering.
+**Robotics & Embedded Engineering student · ENSI, Tunisia · graduating July 2027**
 
----
+I build autonomous robots: trained in simulation, then run on real hardware.
+Reinforcement learning, ROS 2 navigation, computer vision, and firmware on small chips.
 
-### 🔧 Featured Engineering Projects
-
-* **[Balancia — Sim-to-Real Self-Balancing Robot](https://github.com/AbdelbakiJeddi)**  
-  Modeled system dynamics in **MuJoCo** and trained a continuous **PPO reinforcement learning** policy with domain randomization. Deployed on-device C++ neural network inference directly onto an **ESP32-S3** microcontroller.
-* **[Autonomous Ackermann Racing (Isaac Lab / Sim)](https://github.com/AbdelbakiJeddi)**  
-  Developing a high-speed autonomous racing stack based on the NVIDIA Leatherback platform. Training continuous control policies in **Isaac Lab 3.0 & Isaac Sim** using visual lane-tracking error extraction.
-* **[Eurobot Autonomous Mobile Robot (ROS 2 Jazzy)](https://github.com/AbdelbakiJeddi)**  
-  Led software integration for a competitive autonomous robot using **ROS 2 Jazzy**, **Nav2**, `ros2_control`, **Gazebo**, EKF sensor fusion (odometry + IMU), and 2D LiDAR SLAM.
-* **[Zephyr RTOS Embedded Air Mouse](https://github.com/AbdelbakiJeddi)**  
-  Built a low-latency wireless HID air mouse on an **ESP32-S3** running **Zephyr RTOS**, utilizing custom Devicetree overlays, MPU9250 IMU sensor APIs, and USB HID / BLE stacks.
-* **[Paper Fall — Spatial Plain-Text Markdown Workspace](https://github.com/AbdelbakiJeddi)**  
-  A local-first, plain-text Markdown knowledge and task environment featuring radial gesture navigation, Git-backed time scrubbing, and a **Rust (`ratatui`)** terminal UI.
+<!-- TODO: uncomment and fill
+[![Portfolio](https://img.shields.io/badge/Portfolio-0a2a62?style=for-the-badge&logo=googlechrome&logoColor=white)](https://YOUR-PORTFOLIO-URL)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/YOUR-HANDLE)
+[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:YOUR-EMAIL)
+-->
 
 ---
 
-### 🛠️ Technical Stack
+## Projects
 
-| Domain | Technologies & Hardware |
-| :--- | :--- |
-| **Languages** | C++ (17/20), Python, C, Rust, Bash |
-| **Robotics & Simulation** | ROS 2 (Jazzy), Nav2, `ros2_control`, Gazebo, Isaac Sim / Isaac Lab, MuJoCo, OpenCV |
-| **Embedded & RTOS** | Zephyr RTOS, FreeRTOS, STM32 (STM32CubeIDE), ESP32-S3 / C3, Raspberry Pi 5, I2C/SPI/UART |
-| **Tools & Environment** | Linux (Ubuntu), Git, CMake, Docker |
+> One line each. Open a repo for demos, specs and setup.
 
----
+**Autonomous navigation**
+- **[ROS 2 Navigation Stack](https://github.com/AbdelbakiJeddi/my_robot_sim)**: differential-drive robot with SLAM, AMCL and Nav2, simulation-first. · `ROS 2 Jazzy` `Nav2` `Gazebo`
+- **[Eurobot 2026](https://github.com/AbdelbakiJeddi/ARE_Eurobot)**: real competition robot with EKF fusion and go-to-pose navigation. · `ROS 2` `Raspberry Pi 5` `Arduino`
 
-### 📌 Experience & Leadership
+**Learning & simulation**
+- **[F1 Racer](https://github.com/AbdelbakiJeddi/f1_racer)**: car that races procedural tracks using one camera and a PPO policy. · `Isaac Lab 3.0` `PPO` `Computer vision`
+- **[Balancia](https://github.com/AbdelbakiJeddi/flamingo_robot_mujoco)**: two-wheeled robot that learns to balance and recover from pushes, no PID. · `MuJoCo` `PPO` `Python`
 
-* **Computer Vision & Robotics Research Intern — Focus Corporation** *(Summer 2026)*  
-  Built an eye-to-hand camera calibration and AprilTag/ChArUco relocalization pipeline for robotic manipulation.
-* **Software Engineering Intern — VERMEG**  
-  Contributed to enterprise software development and engineering workflows.
-* **Robotics Project Manager & Technical Lead — Association Robotique ENSI**  
-  Leading a 7-person engineering team and conducting hands-on workshops on embedded C++, microcontrollers, and robotics fundamentals.
-* **Competitive Programming — ENSI Competitive Programming Club (ECPC)**  
-  Active C++ problem solver on Codeforces and CSES (Dynamic Programming, Graph Theory, Data Structures).
+**Embedded robots**
+- **[micro_farr](https://github.com/AbdelbakiJeddi/micro_farr)**: autonomous micromouse that explores and solves mazes. · `ESP32-S3` `C`
+- **[Air Mouse](https://github.com/AbdelbakiJeddi/air-mouse)**: tilt the board to move the cursor over Bluetooth. · `ESP32-S3` `MPU6050` `BLE`
+
+**Hardware & teaching**
+- **[VGA Controller](https://github.com/AbdelbakiJeddi/vga_controller)**: modular VGA controller, 640×480 @ 60 Hz. · `VHDL` `FPGA`
+- **[ROS 2 Workshop](https://github.com/AbdelbakiJeddi/ROS2_Workshop)**: beginner workshop I teach, one branch per step up to Nav2. · `ROS 2 Jazzy` `Python`
 
 ---
 
-### 📫 Connect & Opportunities
+## Skills
 
-Currently seeking a **Final-Year Graduation Internship (PFE)** in **Robotics, Embedded Systems, Autonomous Navigation, or Computer Vision** starting **February 2027**.
+<p><img src="https://skillicons.dev/icons?i=cpp,c,py,ros,arduino,raspberrypi,opencv,pytorch,linux,ubuntu,docker,cmake,git" alt="C++, C, Python, ROS, Arduino, Raspberry Pi, OpenCV, PyTorch, Linux, Ubuntu, Docker, CMake, Git"></p>
 
-* **GitHub:** [github.com/AbdelbakiJeddi](https://github.com/AbdelbakiJeddi)
-* **Portfolio:** `[Your Portfolio URL]`
-* **LinkedIn:** `[Your LinkedIn URL]`
-* **Email:** `[Your Email]`
+| | |
+|:--|:--|
+| **Robotics** | ROS 2 Jazzy, Nav2, `ros2_control`, SLAM, EKF, Gazebo |
+| **Learning & sim** | Reinforcement learning (PPO), Isaac Sim / Isaac Lab, MuJoCo, OpenCV |
+| **Embedded** | ESP32-S3, Arduino, Raspberry Pi 5, I2C / SPI / UART, FPGA (VHDL) |
+| **Languages** | C++, C, Python |
+| **Tools** | Linux, Git, CMake, Docker |
+
+---
+
+## Activity
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=AbdelbakiJeddi&theme=dark&hide_border=true">
+    <img src="https://streak-stats.demolab.com?user=AbdelbakiJeddi&hide_border=true" alt="Contribution streak">
+  </picture>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AbdelbakiJeddi/AbdelbakiJeddi/output/github-snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/AbdelbakiJeddi/AbdelbakiJeddi/output/github-snake.svg" alt="Contribution graph animation">
+</picture>
