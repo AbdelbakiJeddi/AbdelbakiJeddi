@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="assets/banner.svg" width="100%" alt="Blueprint banner: Abdelbaki Jeddi, Robotics &amp; Embedded Engineer, ENSI 2027, with a side-view drawing of a differential-drive robot">
-</p>
+# Abdelbaki Jeddi
 
 **Robotics & Embedded Engineering student · ENSI, Tunisia · graduating July 2027**
 
