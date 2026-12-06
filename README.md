@@ -15,8 +15,6 @@ Reinforcement learning, ROS 2 navigation, computer vision, and firmware on small
 
 ## Projects
 
-> One line each. Open a repo for demos, specs and setup.
-
 **Autonomous navigation**
 - **[ROS 2 Navigation Stack](https://github.com/AbdelbakiJeddi/my_robot_sim)**: differential-drive robot with SLAM, AMCL and Nav2, simulation-first. · `ROS 2 Jazzy` `Nav2` `Gazebo`
 - **[Eurobot 2026](https://github.com/AbdelbakiJeddi/ARE_Eurobot)**: real competition robot with EKF fusion and go-to-pose navigation. · `ROS 2` `Raspberry Pi 5` `Arduino`
